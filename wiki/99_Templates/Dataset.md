@@ -1,7 +1,7 @@
 ---
 id: <% tp.date.now("YYYYMMDD-HHmmss") %>
 title: <% tp.file.title %>
-type: paper
+type: dataset
 status: seed
 created: <% tp.date.now("YYYY-MM-DD") %>
 updated: <% tp.date.now("YYYY-MM-DD") %>
@@ -11,22 +11,21 @@ summary:
 confidence: medium
 review_after:
 
-authors: []
-year:
-journal:
-doi:
-url:
-pdf:
-research_question:
-core_findings: []
-limitations: []
-
-datasets: []
-regions: []
+provider:
+data_format: []
+spatial_resolution:
+temporal_resolution:
+time_coverage:
 variables: []
+qc_notes:
+access_url:
+license:
+raw_files: []
+
+papers: []
+regions: []
 methods: []
 instruments: []
-species: []
 concepts: []
 projects: []
 reviews: []
@@ -34,35 +33,17 @@ reviews: []
 
 # <% tp.file.title %>
 
-## Research Question
+## What It Measures
 
 
-## Core Findings
+## Data Structure
 
 
-## Entity Links
-
-### Datasets
+## QC Notes
 
 
-### Regions
+## Common Use Cases
 
 
-### Variables
-
-
-### Methods
-
-
-### Instruments
-
-
-### Species
-
-
-### Concepts
-
-
-## Notes
-
+## Related Papers
 

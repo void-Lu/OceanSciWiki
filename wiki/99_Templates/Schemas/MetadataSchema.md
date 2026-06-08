@@ -1,6 +1,8 @@
 # Ocean Science Metadata Schema
 
-所有 Markdown 笔记使用 YAML frontmatter。schema 的目标是让 Obsidian、Dataview、LLM Wiki、GraphRAG 和自动综述生成都能稳定读取实体关系。
+所有 `wiki/` 下的 Markdown 知识笔记使用 YAML frontmatter。schema 的目标是让 Obsidian、Dataview、LLM Wiki、GraphRAG 和自动综述生成都能稳定读取实体关系。
+
+`raw/` 下的原始材料可以没有 metadata；只有当材料被知识化后，才需要在 `wiki/` 下创建对应实体笔记。
 
 ## 通用字段
 
@@ -53,22 +55,21 @@ reviews: []
 
 | 字段 | 连接到 | 说明 |
 | --- | --- | --- |
-| `papers` | `01_Papers/` | 相关论文 |
-| `datasets` | `02_Datasets/` | 使用或讨论的数据集 |
-| `regions` | `04_Regions/` | 研究区域 |
-| `variables` | `05_Variables/` | 观测或模拟变量 |
-| `methods` | `06_Methods/` | 分析、建模或反演方法 |
-| `instruments` | `07_Instruments/` | 观测仪器或平台 |
-| `species` | `08_Species/` | 相关物种或类群 |
-| `concepts` | `03_Concepts/` | 相关概念 |
-| `projects` | `09_Projects/` | 相关个人项目 |
-| `reviews` | `10_Reviews/` | 相关综述 |
+| `papers` | `wiki/01_Papers/` | 相关论文 |
+| `datasets` | `wiki/02_Datasets/` | 使用或讨论的数据集 |
+| `regions` | `wiki/04_Regions/` | 研究区域 |
+| `variables` | `wiki/05_Variables/` | 观测或模拟变量 |
+| `methods` | `wiki/06_Methods/` | 分析、建模或反演方法 |
+| `instruments` | `wiki/07_Instruments/` | 观测仪器或平台 |
+| `species` | `wiki/08_Species/` | 相关物种或类群 |
+| `concepts` | `wiki/03_Concepts/` | 相关概念 |
+| `projects` | `wiki/09_Projects/` | 相关个人项目 |
+| `reviews` | `wiki/10_Reviews/` | 相关综述 |
 
 ## 枚举
 
 ### `type`
 
-- `inbox`
 - `paper`
 - `dataset`
 - `concept`
@@ -110,6 +111,7 @@ journal:
 doi:
 url:
 pdf:
+raw_files: []
 research_question:
 core_findings: []
 limitations: []
@@ -130,6 +132,7 @@ variables: []
 qc_notes:
 access_url:
 license:
+raw_files: []
 ---
 ```
 

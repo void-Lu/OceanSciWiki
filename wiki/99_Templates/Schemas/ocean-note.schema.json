@@ -10,7 +10,7 @@
     "title": { "type": "string" },
     "type": {
       "type": "string",
-      "enum": ["inbox", "paper", "dataset", "concept", "region", "variable", "method", "instrument", "species", "project", "review", "generated"]
+      "enum": ["paper", "dataset", "concept", "region", "variable", "method", "instrument", "species", "project", "review", "generated"]
     },
     "status": {
       "type": "string",
@@ -48,6 +48,7 @@
     "doi": { "type": ["string", "null"] },
     "url": { "type": ["string", "null"], "format": "uri" },
     "pdf": { "type": ["string", "null"] },
+    "raw_files": { "type": "array", "items": { "type": "string" } },
     "research_question": { "type": ["string", "null"] },
     "core_findings": { "type": "array", "items": { "type": "string" } },
     "limitations": { "type": "array", "items": { "type": "string" } },
@@ -88,4 +89,3 @@
     "hypotheses": { "type": "array", "items": { "type": "string" } }
   }
 }
-
