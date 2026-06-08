@@ -4,7 +4,7 @@
 
 ## 特性
 
-- **30 个 MCP 工具** — 覆盖实体 CRUD、图谱操作、上下文编译、生命周期管理、可视化
+- **33 个 MCP 工具** — 覆盖实体 CRUD、图谱操作、证据包、上下文编译、生命周期管理、可视化
 - **离线优先** — 不依赖外部 LLM API，所有操作在本地完成
 - **Schema 驱动** — 基于 frontmatter 和 JSON Schema 的实体类型系统（论文、数据集、概念、区域、变量、方法、仪器、物种等）
 - **知识图谱** — 类型化边、邻域查询、frontmatter 投影图谱重建
@@ -26,6 +26,7 @@ research/
 │       ├── linting.py                # vault lint
 │       ├── context.py                # LLM 上下文编译
 │       ├── lifecycle.py              # idea/实验/综述/报告/论文摄入生命周期
+│       ├── evidence.py               # 证据包（发现、新颖性、引用富化）
 │       ├── visualize.py              # Obsidian 图谱可视化配置
 │       ├── server.py                 # FastMCP 服务端 & 工具注册
 │       └── tests/                    # 测试
@@ -122,9 +123,26 @@ pip install -r requirements.txt
 | --- | --- |
 | `context_compile` | 编译紧凑的 LLM 上下文包 |
 | `prepare_paper_source` | 准备本地论文源清单 |
-| `idea_create` / `experiment_create` / `report_create` | 创建 schema 合规的项目笔记 |
+| `paper_ingest_scaffold` | 创建 schema 合规的论文脚手架笔记 |
+| `idea_create` | 创建 idea 项目笔记 |
+| `experiment_create` | 创建实验项目笔记 |
+| `experiment_design_create` | 生成实验设计文档（关联 idea） |
+| `experiment_result_record` | 记录实验结果并更新笔记 |
+| `review_artifact_create` | 创建 schema 合规的综述产物 |
+| `report_create` | 创建生成的报告笔记 |
 | `session_llm_handoff` | 返回当前对话模型的上下文交接 |
+| `query_graph_nl` | 为自然语言问题准备图谱感知上下文 |
 | `wiki_maturity_assess` | 评估本地 wiki 成熟度 |
+| `open_questions_rebuild` | 从笔记中重建开放问题列表 |
+| `log_operation` | 追加操作日志条目 |
+| `pipeline_progress_save` | 保存流水线进度快照 |
+
+### 证据包（Phase 3）
+| 工具 | 说明 |
+| --- | --- |
+| `discover_shortlist_prepare` | 准备待读论文证据包，支持受控摄入 |
+| `novelty_evidence_packet` | 为审查目标准备新颖性证据包 |
+| `citation_enrich_preview` | 预览引用富化结果并选择性持久化图谱边 |
 
 ### 可视化
 | 工具 | 说明 |
