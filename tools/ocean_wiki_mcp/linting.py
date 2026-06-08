@@ -11,6 +11,16 @@ from .graph import load_edges
 from .vault import find_entity_path, iter_entity_files, knowledge_graph_dir, schema_get, validate_slug, wikilink_resolve
 
 WIKILINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]")
+OCEAN_SPECIFIC_PAPER_FIELDS = {
+    "domain",
+    "topic",
+    "ocean_basin",
+    "sea_region",
+    "depth_range_m",
+    "study_period",
+    "data_type",
+    "variables",
+}
 
 
 def _issue(level: str, category: str, file: str, message: str) -> dict[str, str]:
@@ -23,6 +33,13 @@ def _node_exists(vault_root: str | Path, node_id: str) -> bool:
         return True
     except (FileNotFoundError, ValueError):
         return False
+
+
+def _is_non_ocean_reference(frontmatter: dict[str, Any]) -> bool:
+    if frontmatter.get("ocean_relevance") is False:
+        return True
+    domain = str(frontmatter.get("domain", "")).strip().lower()
+    return domain in {"non-ocean", "non_ocean", "not-ocean", "not_ocean", "general", "other"}
 
 
 def vault_lint(vault_root: str | Path) -> dict[str, Any]:
@@ -46,6 +63,8 @@ def vault_lint(vault_root: str | Path) -> dict[str, Any]:
                 issues.append(_issue("red", "missing-field", rel, f"Missing required field: {field}"))
         entity_type = str(frontmatter.get("type", ""))
         for field in sorted(conditional_required.get(entity_type, [])):
+            if entity_type == "paper" and _is_non_ocean_reference(frontmatter) and field in OCEAN_SPECIFIC_PAPER_FIELDS:
+                continue
             if field not in frontmatter:
                 issues.append(_issue("red", "missing-field", rel, f"Missing required field: {field}"))
         for match in WIKILINK_RE.finditer(body):

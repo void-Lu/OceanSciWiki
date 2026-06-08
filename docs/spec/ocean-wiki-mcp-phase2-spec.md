@@ -50,6 +50,26 @@
 
 未知值使用 schema 合规的空值/空数组，例如 `doi: null`、`year: null`、`domain: ""`、`topic: []`。
 
+### 非海洋引用论文例外
+
+如果某篇 paper 只是作为引用文献、背景方法或跨领域基础工作存在，并非海洋科学研究对象，则可以显式标记为非海洋相关：
+
+- `ocean_relevance: false`
+- 或 `domain: non-ocean`
+
+带有上述标记的 paper 仍必须保留通用 bibliographic 元数据，例如 `type`、`title`、`doi`、`year`；但海洋科学专属 YAML 字段可以非必填：
+
+- `domain`
+- `topic`
+- `ocean_basin`
+- `sea_region`
+- `depth_range_m`
+- `study_period`
+- `data_type`
+- `variables`
+
+`vault_lint()` 不应因为这些非海洋引用论文缺少上述海洋专属字段而报 red 级 schema 错误。未显式标记为非海洋相关的 paper 仍按海洋科学 paper 约束检查。
+
 ## 二阶段新增 MCP 工具
 
 ### 论文摄取支架

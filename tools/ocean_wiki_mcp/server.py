@@ -8,6 +8,9 @@ from mcp.server.fastmcp import FastMCP
 
 from .context import context_compile as _context_compile
 from .config import EntityType
+from .evidence import citation_enrich_preview as _citation_enrich_preview
+from .evidence import discover_shortlist_prepare as _discover_shortlist_prepare
+from .evidence import novelty_evidence_packet as _novelty_evidence_packet
 from .graph import edge_add as _edge_add
 from .graph import edge_query as _edge_query
 from .graph import graph_rebuild_projected as _graph_rebuild_projected
@@ -71,6 +74,9 @@ TOOL_FUNCTIONS = {
     "obsidian_graph_config",
     "canvas_view_generate",
     "visualization_recommendations",
+    "discover_shortlist_prepare",
+    "novelty_evidence_packet",
+    "citation_enrich_preview",
 }
 
 
@@ -260,6 +266,24 @@ def canvas_view_generate(root: str | None = None, focus: str | None = None, dept
 def visualization_recommendations() -> dict[str, Any]:
     """Return recommended Obsidian plugins for graph exploration."""
     return _visualization_recommendations()
+
+
+@mcp.tool()
+def discover_shortlist_prepare(root: str | None = None, mode: str = "from_wiki", topic: str | None = None, anchor_ids: list[str] | None = None, candidates: list[dict[str, Any]] | None = None, candidate_file: str | None = None, allow_network: bool = False, network_sources: list[str] | None = None, limit: int = 12, max_chars: int = 12000, apply: bool = False, write_actions: list[str] | None = None, selected: list[str] | None = None, on_conflict: str = "error") -> dict[str, Any]:
+    """Prepare a next-reading evidence packet and optional controlled paper ingest."""
+    return _discover_shortlist_prepare(_root(root), mode=mode, topic=topic, anchor_ids=anchor_ids, candidates=candidates, candidate_file=candidate_file, allow_network=allow_network, network_sources=network_sources, limit=limit, max_chars=max_chars, apply=apply, write_actions=write_actions, selected=selected, on_conflict=on_conflict)
+
+
+@mcp.tool()
+def novelty_evidence_packet(target: str, root: str | None = None, candidates: list[dict[str, Any]] | None = None, candidate_file: str | None = None, allow_network: bool = False, network_sources: list[str] | None = None, max_chars: int = 12000, apply: bool = False, write_actions: list[str] | None = None, proposed_scores: dict[str, int] | None = None, review_body: str | None = None, on_conflict: str = "error") -> dict[str, Any]:
+    """Prepare novelty evidence and optional controlled review/target updates."""
+    return _novelty_evidence_packet(target, _root(root), candidates=candidates, candidate_file=candidate_file, allow_network=allow_network, network_sources=network_sources, max_chars=max_chars, apply=apply, write_actions=write_actions, proposed_scores=proposed_scores, review_body=review_body, on_conflict=on_conflict)
+
+
+@mcp.tool()
+def citation_enrich_preview(paper_id: str, root: str | None = None, references: list[dict[str, Any]] | None = None, citations: list[dict[str, Any]] | None = None, evidence_file: str | None = None, allow_network: bool = False, network_sources: list[str] | None = None, max_items: int = 50, apply: bool = False, write_actions: list[str] | None = None, selected_edges: list[str] | None = None, selected_papers: list[str] | None = None, on_conflict: str = "error") -> dict[str, Any]:
+    """Preview citation enrichment and optionally persist selected edges."""
+    return _citation_enrich_preview(paper_id, _root(root), references=references, citations=citations, evidence_file=evidence_file, allow_network=allow_network, network_sources=network_sources, max_items=max_items, apply=apply, write_actions=write_actions, selected_edges=selected_edges, selected_papers=selected_papers, on_conflict=on_conflict)
 
 
 def run() -> None:

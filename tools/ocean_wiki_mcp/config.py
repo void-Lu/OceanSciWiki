@@ -79,6 +79,7 @@ VALID_EDGE_TYPES = {
     "invalidates",
     "reports_on",
     "plans",
+    "cites",
 }
 
 SYMMETRIC_EDGE_TYPES = {"related_to"}
