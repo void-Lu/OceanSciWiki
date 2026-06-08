@@ -111,3 +111,46 @@ def test_lint_reports_paper_conditional_required_fields(tmp_path):
     missing = {issue["message"] for issue in lint["issues"] if issue["category"] == "missing-field"}
     assert "Missing required field: variables" in missing
     assert "Missing required field: ocean_basin" in missing
+
+
+def test_lint_allows_non_ocean_reference_papers_to_omit_ocean_fields(tmp_path):
+    root = make_schema_vault(tmp_path)
+    paper_dir = root / "wiki" / "01_Papers" / "2026"
+    paper_dir.mkdir(parents=True)
+    paper_dir.joinpath("attention-is-all-you-need.md").write_text(
+        "---\n"
+        "type: paper\n"
+        "title: Attention Is All You Need\n"
+        "doi: null\n"
+        "year: 2017\n"
+        "ocean_relevance: false\n"
+        "---\n\n"
+        "# Attention Is All You Need\n",
+        encoding="utf-8",
+    )
+
+    lint = vault_lint(root)
+
+    paper_issues = [issue for issue in lint["issues"] if issue["file"].endswith("attention-is-all-you-need.md")]
+    assert paper_issues == []
+
+
+def test_paper_scaffold_does_not_force_ocean_fields_for_non_ocean_references(tmp_path):
+    root = make_schema_vault(tmp_path)
+
+    paper = paper_ingest_scaffold(
+        root,
+        "Attention Is All You Need",
+        fields={"year": 2017, "doi": None, "ocean_relevance": False},
+    )
+
+    frontmatter, _ = read_markdown(Path(paper["path"]))
+    assert frontmatter["ocean_relevance"] is False
+    assert frontmatter["year"] == 2017
+    assert "ocean_basin" not in frontmatter
+    assert "sea_region" not in frontmatter
+    assert "variables" not in frontmatter
+
+    lint = vault_lint(root)
+    paper_issues = [issue for issue in lint["issues"] if issue["file"].endswith("attention-is-all-you-need.md")]
+    assert paper_issues == []

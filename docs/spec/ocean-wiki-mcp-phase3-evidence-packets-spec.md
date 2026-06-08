@@ -435,6 +435,13 @@ wiki/11_Generated/KnowledgeGraph/evidence-packets/
 wiki/01_Papers/<year>/<slug>.md
 ```
 
+当自动 ingest 的候选只是被引用论文、基础方法论文或跨领域背景论文，并且外部证据或调用方输入明确表明它不是海洋科学相关论文时，工具可以写入：
+
+- `ocean_relevance: false`
+- 或 `domain: non-ocean`
+
+此类非海洋引用论文仍应尽量保存 `title`、`doi`、`year`、`arxiv_id` 等通用文献信息；但不得强制要求 `ocean_basin`、`sea_region`、`depth_range_m`、`study_period`、`data_type`、`variables`、`topic` 等海洋科学专属字段。工具不得为了满足 schema 而伪造海洋字段。
+
 如果目标 paper 文件已存在：
 
 - 稳定 ID 匹配：返回 `known`，不重复创建。
@@ -515,4 +522,3 @@ wiki/01_Papers/<year>/<slug>.md
 - 自动 review 必须复用 `review_artifact_create`。
 - 自动 edge 写入必须复用 `edge_add` 并保持幂等。
 - `pytest` 全部通过。
-

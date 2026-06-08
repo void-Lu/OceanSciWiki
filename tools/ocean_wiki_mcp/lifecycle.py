@@ -23,6 +23,10 @@ PAPER_REQUIRED_DEFAULTS: dict[str, Any] = {
     "data_type": [],
     "variables": [],
 }
+PAPER_BIBLIOGRAPHIC_DEFAULTS: dict[str, Any] = {
+    "doi": None,
+    "year": None,
+}
 
 OUTCOME_TO_STATUS = {
     "succeeded": "stable",
@@ -178,8 +182,10 @@ def paper_ingest_scaffold(
     source_path: str | None = None,
     body: str | None = None,
 ) -> dict[str, Any]:
-    merged = dict(PAPER_REQUIRED_DEFAULTS)
-    merged.update(fields or {})
+    requested = fields or {}
+    non_ocean = requested.get("ocean_relevance") is False or str(requested.get("domain", "")).strip().lower() in {"non-ocean", "non_ocean", "not-ocean", "not_ocean", "general", "other"}
+    merged = dict(PAPER_BIBLIOGRAPHIC_DEFAULTS if non_ocean else PAPER_REQUIRED_DEFAULTS)
+    merged.update(requested)
     raw_files = list(merged.get("raw_files") or [])
     if source_path and source_path not in raw_files:
         raw_files.append(source_path)
