@@ -1,68 +1,95 @@
 ---
-id: <% tp.date.now("YYYYMMDD-HHmmss") %>
-title: <% tp.file.title %>
 type: paper
-status: seed
+title: <% tp.file.title %>
+aliases: []
+doi: ""
+year:
+authors: []
+journal: ""
+status: unread
+priority: 3
+
+domain: ""
+topic: []
+keywords: []
+research_question: ""
+core_contribution: ""
+
+ocean_basin: []
+sea_region: []
+location_name: []
+lat_range: []
+lon_range: []
+depth_range_m: []
+water_layer: []
+
+study_period: ""
+season: []
+temporal_resolution: ""
+
+data_type: []
+dataset: []
+variables: []
+cf_standard_names: []
+platform: []
+instrument: []
+method: []
+model: []
+resolution: ""
+
+taxa: []
+species: []
+ecosystem: []
+habitat: []
+
+concepts: []
+related_papers: []
+cites_key_papers: []
+supports: []
+contradicts: []
+extends: []
+used_by_projects: []
+
+summary_status: raw
+confidence: medium
+llm_notes: ""
 created: <% tp.date.now("YYYY-MM-DD") %>
 updated: <% tp.date.now("YYYY-MM-DD") %>
-aliases: []
-tags: []
-summary:
-confidence: medium
-review_after:
-
-authors: []
-year:
-journal:
-doi:
-url:
-pdf:
 raw_files: []
-research_question:
-core_findings: []
-limitations: []
-
-datasets: []
-regions: []
-variables: []
-methods: []
-instruments: []
-species: []
-concepts: []
-projects: []
-reviews: []
 ---
 
 # <% tp.file.title %>
 
-## Research Question
+## 一句话结论
 
 
-## Core Findings
+## 研究问题
 
 
-## Entity Links
-
-### Datasets
+## 核心贡献
 
 
-### Regions
+## 研究区域
 
 
-### Variables
+## 数据与方法
 
 
-### Methods
+## 关键变量
 
 
-### Instruments
+## 主要发现
 
 
-### Species
+## 局限性
 
 
-### Concepts
+## 可复用知识点
 
 
-## Notes
+## 相关概念
+- [[]]
+
+## 相关论文
+- [[]]
 

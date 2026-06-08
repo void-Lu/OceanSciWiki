@@ -3,21 +3,14 @@
   "$id": "https://example.local/ocean-wiki/ocean-note.schema.json",
   "title": "Ocean Science LLM Wiki Metadata",
   "type": "object",
-  "required": ["id", "title", "type", "status", "created", "updated"],
+  "required": ["type", "title"],
   "additionalProperties": true,
   "properties": {
-    "id": { "type": "string" },
-    "title": { "type": "string" },
     "type": {
       "type": "string",
-      "enum": ["paper", "dataset", "concept", "region", "variable", "method", "instrument", "species", "project", "review", "generated"]
+      "enum": ["paper", "dataset", "concept", "method", "region", "variable", "species", "instrument", "project", "review", "generated"]
     },
-    "status": {
-      "type": "string",
-      "enum": ["seed", "active", "draft", "review", "stable", "archived", "dropped"]
-    },
-    "created": { "type": "string", "format": "date" },
-    "updated": { "type": "string", "format": "date" },
+    "title": { "type": "string" },
     "aliases": {
       "type": "array",
       "items": { "type": "string" }
@@ -27,65 +20,241 @@
       "items": { "type": "string" }
     },
     "summary": { "type": ["string", "null"] },
+    "doi": { "type": ["string", "null"] },
+    "year": { "type": ["integer", "null"] },
+    "authors": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "journal": { "type": ["string", "null"] },
+    "status": {
+      "type": "string",
+      "enum": ["unread", "skimming", "summarized", "reviewed", "evergreen", "seed", "active", "draft", "stable", "archived", "dropped"]
+    },
+    "priority": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["physical_oceanography", "marine_biology", "biogeochemistry", "geology", "climate", "remote_sensing", ""]
+    },
+    "topic": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "research_question": { "type": ["string", "null"] },
+    "core_contribution": { "type": ["string", "null"] },
+    "ocean_basin": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["Pacific", "Atlantic", "Indian", "Southern", "Arctic"]
+      }
+    },
+    "sea_region": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "location_name": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "lat_range": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 0,
+      "maxItems": 2
+    },
+    "lon_range": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 0,
+      "maxItems": 2
+    },
+    "depth_range_m": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 0,
+      "maxItems": 2
+    },
+    "water_layer": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["surface", "mixed_layer", "thermocline", "mesopelagic", "benthic"]
+      }
+    },
+    "study_period": { "type": ["string", "null"] },
+    "season": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["spring", "summer", "autumn", "winter", "monsoon", "ENSO"]
+      }
+    },
+    "temporal_resolution": { "type": ["string", "null"] },
+    "data_type": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["in_situ", "satellite", "model", "reanalysis", "experiment", "meta_analysis"]
+      }
+    },
+    "dataset": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "datasets": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "variables": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "cf_standard_names": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "platform": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["ship", "mooring", "Argo", "glider", "buoy", "satellite", "ROV", "AUV"]
+      }
+    },
+    "instrument": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "instruments": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "method": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "methods": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "model": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "resolution": { "type": ["string", "null"] },
+    "taxa": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "species": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "ecosystem": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["coral_reef", "estuary", "deep_sea", "coastal", "open_ocean"]
+      }
+    },
+    "habitat": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "concepts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "related_papers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "cites_key_papers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "supports": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "contradicts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "extends": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "used_by_projects": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "summary_status": {
+      "type": "string",
+      "enum": ["raw", "llm_summary", "human_checked"]
+    },
     "confidence": {
       "type": "string",
       "enum": ["low", "medium", "high"]
     },
-    "review_after": { "type": ["string", "null"], "format": "date" },
-    "papers": { "type": "array", "items": { "type": "string" } },
-    "datasets": { "type": "array", "items": { "type": "string" } },
-    "regions": { "type": "array", "items": { "type": "string" } },
-    "variables": { "type": "array", "items": { "type": "string" } },
-    "methods": { "type": "array", "items": { "type": "string" } },
-    "instruments": { "type": "array", "items": { "type": "string" } },
-    "species": { "type": "array", "items": { "type": "string" } },
-    "concepts": { "type": "array", "items": { "type": "string" } },
-    "projects": { "type": "array", "items": { "type": "string" } },
-    "reviews": { "type": "array", "items": { "type": "string" } },
-    "authors": { "type": "array", "items": { "type": "string" } },
-    "year": { "type": ["integer", "null"] },
-    "journal": { "type": ["string", "null"] },
-    "doi": { "type": ["string", "null"] },
-    "url": { "type": ["string", "null"], "format": "uri" },
-    "pdf": { "type": ["string", "null"] },
-    "raw_files": { "type": "array", "items": { "type": "string" } },
-    "research_question": { "type": ["string", "null"] },
-    "core_findings": { "type": "array", "items": { "type": "string" } },
-    "limitations": { "type": "array", "items": { "type": "string" } },
-    "provider": { "type": ["string", "null"] },
-    "data_format": { "type": "array", "items": { "type": "string" } },
-    "spatial_resolution": { "type": ["string", "null"] },
-    "temporal_resolution": { "type": ["string", "null"] },
-    "time_coverage": { "type": ["string", "null"] },
-    "qc_notes": { "type": ["string", "null"] },
-    "access_url": { "type": ["string", "null"], "format": "uri" },
-    "license": { "type": ["string", "null"] },
-    "region_type": { "type": ["string", "null"] },
-    "lat_range": { "type": ["string", "null"] },
-    "lon_range": { "type": ["string", "null"] },
-    "water_depth": { "type": ["string", "null"] },
-    "major_currents": { "type": "array", "items": { "type": "string" } },
-    "major_processes": { "type": "array", "items": { "type": "string" } },
-    "symbol": { "type": ["string", "null"] },
-    "unit": { "type": ["string", "null"] },
-    "standard_name": { "type": ["string", "null"] },
-    "observed_by": { "type": "array", "items": { "type": "string" } },
-    "derived_from": { "type": "array", "items": { "type": "string" } },
-    "common_datasets": { "type": "array", "items": { "type": "string" } },
-    "method_family": { "type": ["string", "null"] },
-    "inputs": { "type": "array", "items": { "type": "string" } },
-    "outputs": { "type": "array", "items": { "type": "string" } },
-    "assumptions": { "type": "array", "items": { "type": "string" } },
-    "strengths": { "type": "array", "items": { "type": "string" } },
-    "platform_type": { "type": ["string", "null"] },
-    "measures": { "type": "array", "items": { "type": "string" } },
-    "sampling_resolution": { "type": ["string", "null"] },
-    "deployment_context": { "type": ["string", "null"] },
-    "taxonomy": { "type": ["string", "null"] },
-    "common_names": { "type": "array", "items": { "type": "string" } },
-    "habitat": { "type": ["string", "null"] },
-    "ecological_role": { "type": ["string", "null"] },
-    "research_questions": { "type": "array", "items": { "type": "string" } },
-    "hypotheses": { "type": "array", "items": { "type": "string" } }
-  }
+    "llm_notes": { "type": ["string", "null"] },
+    "created": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "updated": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "raw_files": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "papers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "projects": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reviews": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": { "const": "paper" }
+        },
+        "required": ["type"]
+      },
+      "then": {
+        "required": [
+          "type",
+          "title",
+          "doi",
+          "year",
+          "domain",
+          "topic",
+          "ocean_basin",
+          "sea_region",
+          "depth_range_m",
+          "study_period",
+          "data_type",
+          "variables"
+        ]
+      }
+    }
+  ]
 }
