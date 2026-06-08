@@ -1,9 +1,16 @@
 .omx
 .omc
-.vscode
+.vscode/*
+!.vscode/mcp.json
 .idea
 .obsidian/plugins/
 .obsidian/workspace.json
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
 *.log
 *.tmp
 *.bak
